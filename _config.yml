@@ -3,7 +3,11 @@ description: Cracking the tech interview, answer easily the technical questions
 theme: just-the-docs
 
 baseurl: "/cracking-the-tech-interview" # the subpath of your site, e.g. /blog
-url: https://ftuyama.com
+url: https://ftuyama.github.io
 
 aux_links:
-  Template Repository: https://github.com/just-the-docs/just-the-docs-template
+  Felipe Tuyama: https://ftuyama.github.io/
+  Source on GitHub: https://github.com/ftuyama/cracking-the-tech-interview
+
+plugins:
+  - jekyll-sitemap
