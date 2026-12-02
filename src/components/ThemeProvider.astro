@@ -1,0 +1,13 @@
+{/* Inlined to avoid a flash of the wrong theme or accent colour. */}
+<script is:inline>
+	(() => {
+		const storedTheme = localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+
+		const accents = ['indigo', 'emerald', 'amber', 'rose', 'sky'];
+		const storedAccent = localStorage.getItem('cti-accent');
+		document.documentElement.dataset.accent = accents.includes(storedAccent) ? storedAccent : 'indigo';
+	})();
+</script>

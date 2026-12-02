@@ -1,0 +1,54 @@
+---
+import DefaultThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
+
+const accents = [
+	{ id: 'indigo', label: 'Indigo' },
+	{ id: 'emerald', label: 'Emerald' },
+	{ id: 'amber', label: 'Amber' },
+	{ id: 'rose', label: 'Rose' },
+	{ id: 'sky', label: 'Sky' },
+];
+---
+
+<div class="theme-controls">
+	<DefaultThemeSelect />
+	<div class="accent-picker" role="group" aria-label="Accent colour">
+		{
+			accents.map((accent) => (
+				<button
+					type="button"
+					class="accent-swatch"
+					data-accent-option={accent.id}
+					title={accent.label}
+					aria-label={`Use the ${accent.label} accent`}
+					aria-pressed="false"
+				/>
+			))
+		}
+	</div>
+</div>
+
+<script>
+	const storageKey = 'cti-accent';
+	const accents = ['indigo', 'emerald', 'amber', 'rose', 'sky'];
+	const swatches = document.querySelectorAll<HTMLButtonElement>('[data-accent-option]');
+
+	const current = () => {
+		const stored = localStorage.getItem(storageKey);
+		return stored && accents.includes(stored) ? stored : 'indigo';
+	};
+
+	const paint = (accent: string) => {
+		document.documentElement.dataset.accent = accent;
+		localStorage.setItem(storageKey, accent);
+		swatches.forEach((swatch) => {
+			swatch.setAttribute('aria-pressed', String(swatch.dataset.accentOption === accent));
+		});
+	};
+
+	paint(current());
+
+	swatches.forEach((swatch) => {
+		swatch.addEventListener('click', () => paint(swatch.dataset.accentOption ?? 'indigo'));
+	});
+</script>

@@ -1,0 +1,87 @@
+/* ---------------------------------------------------------------------------
+   Design tokens: typography, colour and accent palettes.
+   Starlight exposes --sl-color-accent{,-low,-high}; we remap them per palette.
+   --------------------------------------------------------------------------- */
+
+:root {
+	--sl-font: 'Inter Variable', var(--sl-font-system);
+	--sl-font-mono: 'JetBrains Mono Variable', var(--sl-font-system-mono);
+	--sl-content-width: 46rem;
+	--sl-sidebar-width: 19rem;
+	--sl-text-h1: 2.6rem;
+	--sl-text-h2: 1.9rem;
+	--sl-text-h3: 1.4rem;
+	--sl-line-height: 1.7;
+	--sl-line-height-headings: 1.15;
+
+	--cti-radius: 0.9rem;
+	--cti-radius-sm: 0.55rem;
+	--cti-border: color-mix(in srgb, var(--sl-color-gray-5) 55%, transparent);
+	--cti-surface: color-mix(in srgb, var(--sl-color-gray-6) 55%, transparent);
+	--cti-shadow: 0 1px 2px rgb(0 0 0 / 0.18), 0 12px 32px -12px rgb(0 0 0 / 0.35);
+	--cti-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+	/* Dark defaults: indigo */
+	--sl-color-accent-low: hsl(234 54% 20%);
+	--sl-color-accent: hsl(234 100% 68%);
+	--sl-color-accent-high: hsl(234 100% 86%);
+	--sl-color-text-accent: var(--sl-color-accent-high);
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: hsl(234 88% 91%);
+	--sl-color-accent: hsl(234 80% 52%);
+	--sl-color-accent-high: hsl(234 80% 32%);
+	--sl-color-text-accent: var(--sl-color-accent);
+	--cti-border: color-mix(in srgb, var(--sl-color-gray-5) 70%, transparent);
+	--cti-surface: color-mix(in srgb, var(--sl-color-gray-6) 45%, white);
+	--cti-shadow: 0 1px 2px rgb(15 23 42 / 0.06), 0 16px 32px -20px rgb(15 23 42 / 0.35);
+}
+
+/* Emerald */
+:root[data-accent='emerald'] {
+	--sl-color-accent-low: hsl(160 50% 18%);
+	--sl-color-accent: hsl(160 84% 55%);
+	--sl-color-accent-high: hsl(160 84% 84%);
+}
+:root[data-theme='light'][data-accent='emerald'] {
+	--sl-color-accent-low: hsl(160 70% 90%);
+	--sl-color-accent: hsl(160 84% 32%);
+	--sl-color-accent-high: hsl(160 84% 22%);
+}
+
+/* Amber */
+:root[data-accent='amber'] {
+	--sl-color-accent-low: hsl(36 50% 19%);
+	--sl-color-accent: hsl(38 96% 60%);
+	--sl-color-accent-high: hsl(38 96% 86%);
+}
+:root[data-theme='light'][data-accent='amber'] {
+	--sl-color-accent-low: hsl(38 95% 90%);
+	--sl-color-accent: hsl(30 90% 38%);
+	--sl-color-accent-high: hsl(28 90% 26%);
+}
+
+/* Rose */
+:root[data-accent='rose'] {
+	--sl-color-accent-low: hsl(345 50% 20%);
+	--sl-color-accent: hsl(345 92% 68%);
+	--sl-color-accent-high: hsl(345 92% 88%);
+}
+:root[data-theme='light'][data-accent='rose'] {
+	--sl-color-accent-low: hsl(345 90% 92%);
+	--sl-color-accent: hsl(345 80% 46%);
+	--sl-color-accent-high: hsl(345 80% 32%);
+}
+
+/* Sky */
+:root[data-accent='sky'] {
+	--sl-color-accent-low: hsl(200 60% 18%);
+	--sl-color-accent: hsl(199 92% 62%);
+	--sl-color-accent-high: hsl(199 92% 86%);
+}
+:root[data-theme='light'][data-accent='sky'] {
+	--sl-color-accent-low: hsl(199 90% 90%);
+	--sl-color-accent: hsl(201 90% 38%);
+	--sl-color-accent-high: hsl(202 90% 26%);
+}

@@ -1,0 +1,110 @@
+---
+title: Cracking the Tech Interview
+description: A free, open-source wiki to prepare for software engineering interviews. Foundations, languages, system design, DevOps, testing and behavioural questions in one place.
+template: splash
+hero:
+  tagline: A complete, opinionated study guide for software engineering interviews. Clear explanations, real code and the follow-up questions interviewers actually ask.
+  image:
+    file: ../../assets/hero.svg
+    alt: A terminal listing an interview study plan
+  actions:
+    - text: Start here
+      link: /cracking-the-tech-interview/start/
+      icon: rocket
+      variant: primary
+    - text: Browse cheatsheets
+      link: /cracking-the-tech-interview/cheatsheets/
+      icon: document
+      variant: secondary
+sidebar:
+  hidden: true
+---
+
+import { CardGrid, LinkCard, Card } from '@astrojs/starlight/components';
+
+<p class="eyebrow">Free · open source · no account needed</p>
+
+## What do you want to study?
+
+<CardGrid>
+	<LinkCard
+		title="Foundations"
+		description="Big O, data structures, algorithms, recursion and the problem-solving framework."
+		href="/cracking-the-tech-interview/foundations/"
+	/>
+	<LinkCard
+		title="Languages"
+		description="Ruby and Rails, JavaScript, TypeScript, SQL and Elixir — with interview questions."
+		href="/cracking-the-tech-interview/languages/ruby/"
+	/>
+	<LinkCard
+		title="Web & APIs"
+		description="HTTP, REST and GraphQL, authentication, cookies, CORS, caching and API design."
+		href="/cracking-the-tech-interview/web/"
+	/>
+	<LinkCard
+		title="Architecture"
+		description="System design, scalability, databases, queues, CAP and end-to-end case studies."
+		href="/cracking-the-tech-interview/architecture/"
+	/>
+	<LinkCard
+		title="DevOps"
+		description="AWS, Lambda, Docker, Kubernetes, CI/CD, feature flags and observability."
+		href="/cracking-the-tech-interview/devops/"
+	/>
+	<LinkCard
+		title="Interviewing"
+		description="Coding and system-design frameworks, behavioural answers, salary negotiation."
+		href="/cracking-the-tech-interview/interviewing/"
+	/>
+</CardGrid>
+
+## Three ways to use this wiki
+
+<CardGrid>
+	<Card title="I have an interview next week" icon="clock">
+		Start with the **interview crash plan**: one week, two hours a day, focused on the
+		highest-yield topics for your role.
+		[Open the one-week plan →](/cracking-the-tech-interview/start/study-plans/)
+	</Card>
+	<Card title="I am preparing seriously" icon="open-book">
+		Follow a **track end to end**. The sidebar is ordered as a curriculum, and every page
+		ends with follow-up questions you can use to test yourself.
+		[See the curriculum →](/cracking-the-tech-interview/start/how-to-use/)
+	</Card>
+	<Card title="I just want to review" icon="magnifier">
+		Use the **cheatsheets and question bank**. Search with <kbd>⌘</kbd> <kbd>K</kbd> or
+		<kbd>/</kbd> to jump straight to a topic.
+		[Open cheatsheets →](/cracking-the-tech-interview/cheatsheets/)
+	</Card>
+</CardGrid>
+
+## Why this wiki is different
+
+- **Answers, not trivia.** Every page opens with a 60-second answer, then explains the
+  reasoning and the trade-offs.
+- **Interviewer follow-ups.** Each topic lists the questions a strong interviewer asks next,
+  so you are not surprised in the room.
+- **Real code.** Examples are runnable and use current library versions, not deprecated APIs.
+- **Honest corrections.** Common myths (deep `dup`, Ruby `async/await`, Rails observers) are
+  called out explicitly instead of repeated.
+- **Fast by design.** Static pages, instant search, no tracking, works offline once loaded.
+
+## What is inside
+
+| Track | Highlights |
+| --- | --- |
+| Foundations | Big O, arrays, hash tables, trees, graphs, sorting, DP, problem-solving |
+| Languages | Ruby, Rails, JavaScript, TypeScript, SQL, Elixir |
+| Web & APIs | HTTP, REST, GraphQL, auth, CORS, caching, web security |
+| Architecture | System design, CAP, sharding, queues, idempotency, case studies |
+| DevOps | AWS, Lambda, Docker, Kubernetes, CI/CD, feature flags |
+| Testing | Test pyramid, TDD, RSpec, mocking, performance testing |
+| Interviewing | Coding framework, system-design framework, STAR, negotiation |
+| Career | Remote job search and English for interviews |
+
+:::tip[Contribute]
+This wiki is open source. Found a mistake or want to add a topic?
+[Open a pull request](https://github.com/ftuyama/cracking-the-tech-interview) — corrections are
+genuinely welcome.
+:::

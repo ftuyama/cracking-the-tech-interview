@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ftuyama.github.io/cracking-the-tech-interview/sitemap-index.xml

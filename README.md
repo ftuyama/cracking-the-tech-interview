@@ -1,23 +1,79 @@
 # Cracking the Tech Interview
 
-Cracking the tech interview, answer easily the technical questions
+A free, open-source wiki for software engineering interviews: foundations, languages, web and
+APIs, system design, DevOps, testing and behavioural questions.
 
-Access it at <https://ftuyama.github.io/cracking-the-tech-interview>
+**Read it at <https://ftuyama.github.io/cracking-the-tech-interview/>**
 
-## How to run it locally?
+## What is inside
 
-Install the dependency:
+- **Foundations** — Big O, data structures, algorithms, problem solving, concurrency,
+  paradigms and design patterns.
+- **Languages** — Ruby, Rails, JavaScript, TypeScript, SQL and Elixir, with interview
+  questions and corrected answers.
+- **Web & APIs** — HTTP, REST vs GraphQL, authentication, cookies and CORS, caching, API
+  design and web security.
+- **Architecture** — system design, scalability, databases, CAP, queues, event sourcing,
+  idempotency, rate limiting, observability and three case studies.
+- **DevOps** — AWS, Lambda, Docker, Kubernetes, CI/CD, feature flags and monitoring.
+- **Testing** — test pyramid, TDD, RSpec, mocking and performance testing.
+- **Interviewing** — coding and system-design frameworks, behavioural stories, questions to
+  ask and salary negotiation.
+- **Career & English** — remote job search and English for interviews, including phonetics.
+
+## Stack
+
+- [Astro](https://astro.build) with [Starlight](https://starlight.astro.build)
+- Pagefind search, generated at build time
+- Light/dark mode plus five accent palettes
+- No tracking, no accounts, no client-side framework
+
+## Run it locally
+
+You need Node.js 22.23.4 or newer (see `.nvmrc`).
 
 ```bash
-bundle
+npm install
+npm run dev
 ```
 
-Run jekull server:
+The site is served at <http://localhost:4321/cracking-the-tech-interview/>.
+
+Other commands:
 
 ```bash
-bundle exec jekyll serve
+npm run build          # production build into dist/
+npm run preview        # preview the production build
+npm run check          # Astro + TypeScript checks
+node scripts/check-links.mjs   # run after a build
 ```
 
-The page will be available on <http://127.0.0.1:4000/cracking-the-tech-interview/>
+## Content
 
-Now you can edit the docs folder and the content will be refreshed automatically!
+Pages live in `src/content/docs/`. Each page is Markdown or MDX with Starlight front matter:
+
+```markdown
+---
+title: Big O Notation
+description: One or two sentences used for SEO and link previews.
+sidebar:
+  order: 2
+---
+
+Content...
+```
+
+The sidebar is generated from the directory structure, configured in `astro.config.mjs`.
+
+## Deployment
+
+Every push to `main` runs `.github/workflows/pages.yml`, which builds the site and deploys
+`dist/` to GitHub Pages. Pull requests run type checks, the build and an internal link check.
+
+## Contributing
+
+Corrections are welcome. If a page is wrong, open an issue or a pull request with a source.
+
+## License
+
+MIT — see [LICENSE](LICENSE).

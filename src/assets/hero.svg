@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560" fill="none" role="img" aria-label="A terminal showing an interview preparation plan">
+	<defs>
+		<linearGradient id="bg" x1="90" y1="40" x2="640" y2="520" gradientUnits="userSpaceOnUse">
+			<stop stop-color="#6366F1" stop-opacity="0.30"/>
+			<stop offset="0.5" stop-color="#8B5CF6" stop-opacity="0.16"/>
+			<stop offset="1" stop-color="#22D3EE" stop-opacity="0.22"/>
+		</linearGradient>
+		<linearGradient id="frame" x1="120" y1="80" x2="600" y2="500" gradientUnits="userSpaceOnUse">
+			<stop stop-color="#1E293B"/>
+			<stop offset="1" stop-color="#0F172A"/>
+		</linearGradient>
+		<linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+			<stop stop-color="#818CF8"/>
+			<stop offset="1" stop-color="#22D3EE"/>
+		</linearGradient>
+		<filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+			<feGaussianBlur stdDeviation="22"/>
+		</filter>
+		<filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+			<feDropShadow dx="0" dy="24" stdDeviation="26" flood-color="#020617" flood-opacity="0.55"/>
+		</filter>
+	</defs>
+
+	<ellipse cx="360" cy="300" rx="300" ry="220" fill="url(#bg)" filter="url(#glow)"/>
+
+	<!-- Orbits -->
+	<circle cx="360" cy="285" r="238" stroke="#94A3B8" stroke-opacity="0.16" stroke-dasharray="4 10"/>
+	<circle cx="360" cy="285" r="188" stroke="#94A3B8" stroke-opacity="0.10" stroke-dasharray="3 8"/>
+
+	<!-- Terminal -->
+	<g filter="url(#shadow)">
+		<rect x="120" y="118" width="480" height="334" rx="20" fill="url(#frame)" stroke="#334155" stroke-width="1.5"/>
+		<path d="M120 154h480" stroke="#334155" stroke-width="1.5"/>
+		<circle cx="146" cy="137" r="6" fill="#F87171"/>
+		<circle cx="166" cy="137" r="6" fill="#FBBF24"/>
+		<circle cx="186" cy="137" r="6" fill="#34D399"/>
+		<rect x="210" y="130" width="150" height="14" rx="7" fill="#1E293B"/>
+
+		<g font-family="'JetBrains Mono', ui-monospace, monospace" font-size="14">
+			<text x="148" y="196" fill="#64748B">$ ./prepare --role backend</text>
+			<text x="148" y="228" fill="#94A3B8"><tspan fill="#818CF8">01</tspan>  big-o / data-structures</text>
+			<text x="148" y="256" fill="#94A3B8"><tspan fill="#818CF8">02</tspan>  algorithms / patterns</text>
+			<text x="148" y="284" fill="#94A3B8"><tspan fill="#818CF8">03</tspan>  system-design</text>
+			<text x="148" y="312" fill="#94A3B8"><tspan fill="#818CF8">04</tspan>  ruby / rails / sql</text>
+			<text x="148" y="340" fill="#94A3B8"><tspan fill="#818CF8">05</tspan>  behavioural / STAR</text>
+			<text x="148" y="382" fill="#34D399">✓ ready for interviews</text>
+			<rect x="148" y="400" width="9" height="18" fill="#22D3EE">
+				<animate attributeName="opacity" values="1;0;1" dur="1.2s" repeatCount="indefinite"/>
+			</rect>
+			<text x="164" y="414" fill="#475569">42 topics · 8 tracks</text>
+		</g>
+	</g>
+
+	<!-- Floating chips -->
+	<g font-family="Inter, ui-sans-serif, system-ui" font-weight="600" font-size="15">
+		<g filter="url(#shadow)">
+			<rect x="52" y="92" width="116" height="42" rx="12" fill="#0F172A" stroke="#4F46E5" stroke-width="1.2"/>
+			<text x="76" y="118" fill="#C7D2FE">O(log n)</text>
+		</g>
+		<g filter="url(#shadow)">
+			<rect x="548" y="176" width="128" height="42" rx="12" fill="#0F172A" stroke="#0891B2" stroke-width="1.2"/>
+			<text x="568" y="202" fill="#A5F3FC">HTTP 200</text>
+		</g>
+		<g filter="url(#shadow)">
+			<rect x="436" y="440" width="158" height="42" rx="12" fill="#0F172A" stroke="#7C3AED" stroke-width="1.2"/>
+			<text x="456" y="466" fill="#DDD6FE">SELECT *</text>
+		</g>
+		<g filter="url(#shadow)">
+			<rect x="60" y="420" width="150" height="42" rx="12" fill="#0F172A" stroke="#0D9488" stroke-width="1.2"/>
+			<text x="80" y="446" fill="#99F6E4">git rebase</text>
+		</g>
+	</g>
+
+	<path d="M116 138 168 113" stroke="url(#accent)" stroke-width="1.4" stroke-dasharray="5 6" opacity="0.7"/>
+	<path d="M600 197 548 197" stroke="#22D3EE" stroke-width="1.4" stroke-dasharray="5 6" opacity="0.55"/>
+</svg>
