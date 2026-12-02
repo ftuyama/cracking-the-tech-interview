@@ -9,6 +9,10 @@ export default defineConfig({
 	site: 'https://ftuyama.github.io',
 	base: '/cracking-the-tech-interview',
 	trailingSlash: 'always',
+	prefetch: {
+		prefetchAll: true,
+		defaultStrategy: 'hover',
+	},
 	integrations: [
 		starlight({
 			title: 'Cracking the Tech Interview',
