@@ -26,3 +26,6 @@ _site/
 .jekyll-metadata
 .bundle/
 vendor/
+
+# local screenshot artifacts
+/cti-*.png
