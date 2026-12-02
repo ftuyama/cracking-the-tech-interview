@@ -12,43 +12,68 @@ const accents = [
 
 <div class="theme-controls">
 	<DefaultThemeSelect />
-	<div class="accent-picker" role="group" aria-label="Accent colour">
-		{
-			accents.map((accent) => (
-				<button
-					type="button"
-					class="accent-swatch"
-					data-accent-option={accent.id}
-					title={accent.label}
-					aria-label={`Use the ${accent.label} accent`}
-					aria-pressed="false"
-				/>
-			))
-		}
-	</div>
+	<details class="accent-menu">
+		<summary aria-label="Change accent colour" title="Change accent colour">
+			<span class="accent-current" aria-hidden="true">
+				<span class="accent-current-inner" />
+			</span>
+		</summary>
+		<div class="accent-popover" role="group" aria-label="Accent colour">
+			{
+				accents.map((accent) => (
+					<button
+						type="button"
+						class="accent-option"
+						data-accent-option={accent.id}
+						aria-pressed="false"
+					>
+						<span class="accent-dot" data-accent-dot={accent.id} aria-hidden="true" />
+						{accent.label}
+					</button>
+				))
+			}
+		</div>
+	</details>
 </div>
 
 <script>
 	const storageKey = 'cti-accent';
-	const accents = ['indigo', 'emerald', 'amber', 'rose', 'sky'];
-	const swatches = document.querySelectorAll<HTMLButtonElement>('[data-accent-option]');
+	const colors: Record<string, string> = {
+		indigo: '#6366f1',
+		emerald: '#10b981',
+		amber: '#f59e0b',
+		rose: '#f43f5e',
+		sky: '#0ea5e9',
+	};
+
+	const menu = document.querySelector<HTMLDetailsElement>('.accent-menu');
+	const options = document.querySelectorAll<HTMLButtonElement>('[data-accent-option]');
+	const currentDot = document.querySelector<HTMLElement>('.accent-current-inner');
 
 	const current = () => {
 		const stored = localStorage.getItem(storageKey);
-		return stored && accents.includes(stored) ? stored : 'indigo';
+		return stored && stored in colors ? stored : 'indigo';
 	};
 
 	const paint = (accent: string) => {
 		document.documentElement.dataset.accent = accent;
 		localStorage.setItem(storageKey, accent);
-		swatches.forEach((swatch) => {
-			swatch.setAttribute('aria-pressed', String(swatch.dataset.accentOption === accent));
+		if (currentDot) currentDot.style.background = colors[accent];
+		options.forEach((option) => {
+			option.setAttribute('aria-pressed', String(option.dataset.accentOption === accent));
 		});
 	};
 
 	paint(current());
 
-	swatches.forEach((swatch) => {
-		swatch.addEventListener('click', () => paint(swatch.dataset.accentOption ?? 'indigo'));
+	options.forEach((option) => {
+		option.addEventListener('click', () => {
+			paint(option.dataset.accentOption ?? 'indigo');
+			if (menu) menu.open = false;
+		});
+	});
+
+	document.addEventListener('click', (event) => {
+		if (menu?.open && !menu.contains(event.target as Node)) menu.open = false;
 	});
 </script>

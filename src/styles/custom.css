@@ -32,7 +32,7 @@ body {
 
 /* ---------------------------------------------------------------- Header -- */
 
-.header {
+header.header {
 	background: color-mix(in srgb, var(--sl-color-bg) 78%, transparent) !important;
 	backdrop-filter: saturate(150%) blur(14px);
 	-webkit-backdrop-filter: saturate(150%) blur(14px);
@@ -42,53 +42,127 @@ body {
 .site-title {
 	font-weight: 650;
 	letter-spacing: -0.02em;
+	color: var(--sl-color-white);
+	transition: color 0.18s var(--cti-ease);
+}
+
+.site-title:hover {
+	color: var(--sl-color-accent-high);
 }
 
 .site-title img {
-	filter: drop-shadow(0 4px 10px color-mix(in srgb, var(--sl-color-accent) 35%, transparent));
+	filter: drop-shadow(0 4px 10px color-mix(in srgb, var(--sl-color-accent) 18%, transparent));
 }
 
 /* Theme + accent picker */
 .theme-controls {
 	display: flex;
 	align-items: center;
-	gap: 0.65rem;
+	gap: 0.5rem;
+	padding-inline-end: 0.2rem;
 }
 
-.accent-picker {
+.accent-menu {
+	position: relative;
+}
+
+.accent-menu > summary {
+	display: grid;
+	place-items: center;
+	width: 2rem;
+	height: 2rem;
+	border: 1px solid var(--cti-border);
+	border-radius: 999px;
+	background: var(--sl-color-bg-nav);
+	cursor: pointer;
+	list-style: none;
+	transition: border-color 0.18s var(--cti-ease), background 0.18s var(--cti-ease);
+}
+
+.accent-menu > summary::-webkit-details-marker {
+	display: none;
+}
+
+.accent-menu > summary:hover,
+.accent-menu[open] > summary {
+	border-color: color-mix(in srgb, var(--sl-color-accent) 55%, transparent);
+	background: color-mix(in srgb, var(--sl-color-accent) 12%, var(--sl-color-bg-nav));
+}
+
+.accent-current {
+	display: grid;
+	place-items: center;
+	width: 1.15rem;
+	height: 1.15rem;
+	border-radius: 999px;
+	background: conic-gradient(#6366f1, #10b981, #f59e0b, #f43f5e, #0ea5e9, #6366f1);
+}
+
+.accent-current-inner {
+	width: 0.5rem;
+	height: 0.5rem;
+	border-radius: 999px;
+	background: #6366f1;
+	box-shadow: 0 0 0 2px var(--sl-color-bg-nav);
+}
+
+.accent-popover {
+	position: absolute;
+	inset-block-start: calc(100% + 0.55rem);
+	inset-inline-end: 0;
+	z-index: 20;
+	display: grid;
+	gap: 2px;
+	min-width: 9.5rem;
+	padding: 0.35rem;
+	border: 1px solid var(--cti-border);
+	border-radius: 0.75rem;
+	background: color-mix(in srgb, var(--sl-color-bg-nav) 92%, transparent);
+	backdrop-filter: blur(16px);
+	-webkit-backdrop-filter: blur(16px);
+	box-shadow: var(--sl-shadow-lg);
+}
+
+.accent-option {
 	display: flex;
 	align-items: center;
-	gap: 0.35rem;
-	padding-inline-start: 0.65rem;
-	border-inline-start: 1px solid var(--cti-border);
-}
-
-.accent-swatch {
-	width: 0.95rem;
-	height: 0.95rem;
-	border-radius: 999px;
-	border: 1px solid rgb(255 255 255 / 0.35);
-	background: var(--swatch);
+	gap: 0.55rem;
+	padding: 0.42rem 0.55rem;
+	border: 0;
+	border-radius: 0.45rem;
+	background: transparent;
+	color: var(--sl-color-text);
+	font: inherit;
+	font-size: var(--sl-text-sm);
+	text-align: start;
 	cursor: pointer;
-	padding: 0;
-	transition: transform 0.18s var(--cti-ease), box-shadow 0.18s var(--cti-ease);
+	transition: background 0.14s ease, color 0.14s ease;
 }
 
-.accent-swatch:hover {
-	transform: scale(1.18);
+.accent-option:hover {
+	background: color-mix(in srgb, var(--sl-color-accent) 12%, transparent);
+	color: var(--sl-color-white);
 }
 
-.accent-swatch[aria-pressed='true'] {
-	box-shadow:
-		0 0 0 2px var(--sl-color-bg),
-		0 0 0 4px var(--sl-color-accent);
+.accent-option[aria-pressed='true'] {
+	background: color-mix(in srgb, var(--sl-color-accent) 16%, transparent);
+	color: var(--sl-color-white);
+	font-weight: 600;
 }
 
-.accent-swatch[data-accent-option='indigo'] { --swatch: #6366f1; }
-.accent-swatch[data-accent-option='emerald'] { --swatch: #10b981; }
-.accent-swatch[data-accent-option='amber'] { --swatch: #f59e0b; }
-.accent-swatch[data-accent-option='rose'] { --swatch: #f43f5e; }
-.accent-swatch[data-accent-option='sky'] { --swatch: #0ea5e9; }
+.accent-dot {
+	width: 0.8rem;
+	height: 0.8rem;
+	border-radius: 999px;
+	background: var(--swatch);
+	box-shadow: 0 0 0 1px rgb(255 255 255 / 0.25) inset;
+}
+
+.accent-dot[data-accent-dot='indigo'] { --swatch: #6366f1; }
+.accent-dot[data-accent-dot='emerald'] { --swatch: #10b981; }
+.accent-dot[data-accent-dot='amber'] { --swatch: #f59e0b; }
+.accent-dot[data-accent-dot='rose'] { --swatch: #f43f5e; }
+.accent-dot[data-accent-dot='sky'] { --swatch: #0ea5e9; }
 
 /* ----------------------------------------------------------------- Hero -- */
 
