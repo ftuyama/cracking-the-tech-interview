@@ -1,0 +1,98 @@
+---
+const { head, siteTitle, entry, id, lastUpdated, lang, entryMeta } = Astro.locals.starlightRoute;
+
+const site = Astro.site ?? new URL('https://ftuyama.github.io');
+const base = import.meta.env.BASE_URL.endsWith('/')
+	? import.meta.env.BASE_URL
+	: `${import.meta.env.BASE_URL}/`;
+const siteRoot = new URL(base, site).href;
+const canonical = new URL(Astro.url.pathname, site).href;
+
+const isHome = canonical === siteRoot;
+const is404 = id === '404';
+
+const title = entry.data.title;
+const description =
+	entry.data.description ??
+	'A free, open-source wiki to prepare for software engineering interviews.';
+const language = entryMeta?.lang ?? lang;
+const author = { '@type': 'Person', name: 'Felipe Tuyama', url: 'https://ftuyama.github.io/' };
+const publisher = { '@type': 'Organization', name: 'Felipe Tuyama', url: 'https://ftuyama.github.io/' };
+
+function toLabel(segment: string) {
+	return segment
+		.replace(/-/g, ' ')
+		.replace(/\b\w/g, (character: string) => character.toUpperCase());
+}
+
+function buildBreadcrumb() {
+	if (isHome || is404) return [];
+	const segments = id.split('/').filter(Boolean);
+	const items = [{ name: siteTitle, url: siteRoot }];
+	let path = base;
+	segments.forEach((segment, index) => {
+		path += `${segment}/`;
+		const isLast = index === segments.length - 1;
+		items.push({
+			name: isLast ? title : toLabel(segment),
+			url: new URL(path, site).href,
+		});
+	});
+	return items;
+}
+
+const breadcrumb = buildBreadcrumb();
+const graph = [];
+
+if (isHome) {
+	graph.push({
+		'@type': 'WebSite',
+		'@id': `${siteRoot}#website`,
+		url: siteRoot,
+		name: siteTitle,
+		description,
+		inLanguage: language,
+		publisher,
+	});
+} else if (!is404) {
+	graph.push({
+		'@type': 'TechArticle',
+		'@id': `${canonical}#article`,
+		headline: title,
+		description,
+		url: canonical,
+		inLanguage: language,
+		mainEntityOfPage: canonical,
+		isPartOf: {
+			'@type': 'WebSite',
+			'@id': `${siteRoot}#website`,
+			url: siteRoot,
+			name: siteTitle,
+		},
+		author,
+		publisher,
+		...(lastUpdated ? { dateModified: lastUpdated.toISOString() } : {}),
+	});
+}
+
+if (breadcrumb.length > 0) {
+	graph.push({
+		'@type': 'BreadcrumbList',
+		itemListElement: breadcrumb.map((item, index) => ({
+			'@type': 'ListItem',
+			position: index + 1,
+			name: item.name,
+			item: item.url,
+		})),
+	});
+}
+
+const jsonLd = graph.length > 0
+	? JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
+	: '';
+---
+
+{head.map(({ tag: Tag, attrs, content }) => (
+	<Tag {...attrs} set:html={content} />
+))}
+{jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
